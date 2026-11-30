@@ -37,7 +37,7 @@ References:
 
 5) Search API Client
 - Calls backend search endpoint with filters included
-- Supports cancellation / "latest wins" to avoid race conditions while toggling quickly
+- Supports cancellation / latest-wins to avoid race conditions while toggling quickly
 
 6) Results Renderer
 - Renders loading, error, empty, success
@@ -70,20 +70,24 @@ type Amenity = 'wifi' | 'breakfast';
 type PropertyType = 'hotel' | 'villa';
 
 type AdvancedFiltersState = {
-  amenities: Amenity[];          // multi-select
-  propertyType: PropertyType | null; // single-select
+  amenities: Amenity[];               // multi-select
+  propertyType: PropertyType | null;  // single-select
 };
 ```
 
-### 2.3 URL query params
-
+### 2.3 URL query params (approved)
 - propertyType=hotel|villa
-- amenities=wifi,breakfast
+- amenities=wifi,breakfast (CSV)
 
-Rules:
-- When a filter is not selected, omit the param.
-- Unknown values are ignored.
-- Ordering: keep a stable sort for amenities (e.g., wifi then breakfast) so URLs are deterministic.
+Normalization rules:
+- Lowercase
+- Trim whitespace
+- Dedupe
+- Stable sort (deterministic URLs)
+- Ignore unknown values
+
+History behavior (approved):
+- Each committed filter change should push a history entry (pushState / router navigation), so Back/Forward traverses filter changes.
 
 Example:
 - ?destination=Paris&checkIn=...&checkOut=...&passengers=2&propertyType=hotel&amenities=wifi,breakfast
@@ -124,14 +128,14 @@ Semantics:
 
 2) User changes filter
 - Update filter state
-- Update URL query params (replaceState recommended for rapid toggles)
-- Debounce (150-300ms) optional
+- Update URL query params (push history entry per committed change)
+- Optional debounce (150-300ms) to avoid burst requests
 - Send search request; cancel in-flight requests
 
 3) Response handling
 - Render results
-- Update/announce result count in an aria-live region
-- If 0 results: show empty state with Clear filters
+- Announce result count change in an aria-live region (polite)
+- If 0 results: show empty state with Clear filters (advanced only)
 
 4) Back/forward navigation
 - Listen to router changes
@@ -144,13 +148,13 @@ Semantics:
 
 ### 4.1 Performance
 - Debounce rapid toggles
-- Cancel in-flight requests (AbortController) or ignore stale responses (requestId)
+- Cancel in-flight requests (AbortController) or ignore stale responses (requestId latest-wins)
 
 ### 4.2 Accessibility
-- Ensure controls are keyboard operable
+- Controls are keyboard operable
 - Correct labels and state announcements
-- Announce results updates (aria-live polite)
-- Ensure focus management for Clear all / empty state actions
+- Results update is perceivable (aria-live polite)
+- Focus management: avoid disruptive focus jumps; ensure empty-state actions are reachable
 
 ### 4.3 Resilience
 - Ignore malformed URL values

@@ -72,7 +72,8 @@ Expected:
 - filter controls still selected
 - results still filtered
 
-### TC-009 Back/forward restores filter state
+### TC-009 Back/forward restores intermediate filter state (history)
+Pre: URL updates push a history entry for each committed filter change
 Steps:
 1. Apply Wi-Fi
 2. Apply Breakfast
@@ -93,7 +94,7 @@ Expected:
 
 ### TC-011 Malformed URL params handled gracefully
 Steps:
-1. Open URL with unknown values (e.g. propertyType=unknown, amenities=abc)
+1. Open URL with unknown values (e.g., propertyType=unknown, amenities=abc)
 Expected:
 - app ignores invalid values
 - no crash
