@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Accommodation Search API (with Advanced Filters)
+  description: API for searching accommodations with filters
+  version: 1.1.0
+
+paths:
+  /accommodations/search:
+    get:
+      summary: Search accommodations with filters
+      parameters:
+        - name: destination
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: amenities
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [free_wifi, breakfast_included]
+        - name: propertyType
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [hotel, villa]
+      responses:
+        '200':
+          description: Successful response
