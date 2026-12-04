@@ -1,0 +1,35 @@
+{
+  "jiraProjectKey": "EPMCDMETST",
+  "jiraIssueKey": "EPMCDMETST-76227",
+  "issueType": "Story",
+  "summary": "Add advanced accommodation search filters (amenities and property type)",
+  "scope": {
+    "filters": {
+      "amenities": ["free_wifi", "breakfast_included"],
+      "propertyTypes": ["hotel", "villa"]
+    }
+  },
+  "preconditions": [
+    "User can access the accommodation search results page.",
+    "A search has been executed using destination, travel dates, and number of passengers.",
+    "Search results contain properties with metadata for amenities and property type."
+  ],
+  "scenarios": [
+    "Perform a search (destination + dates + passengers).",
+    "Open advanced filters.",
+    "Select one or more amenities (e.g., free Wi-Fḭ breakfast included).",
+    "Select one or more property types (e.g., hotel, villa).",
+    "Apply filters.",
+    "Clear filters and re-apply different combinations."
+  ],
+  "expectedResult": [
+    "Search results are refined according to selected amenities and property type.",
+    "Applied filters are visible to the user and can be cleared."
+  ],
+  "affectedAreas": [
+    "Search results UI (filters panel/components)",
+    "Search query/request model (new filter parameters)",
+    "Backend search service / indexing (amenity + property type filtering)",
+    "Analytics/telemetry (filter usage tracking, if applicable)"
+  ]
+}
