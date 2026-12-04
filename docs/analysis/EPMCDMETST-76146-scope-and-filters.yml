@@ -1,0 +1,35 @@
+# Scope and Filter Definitions for EPMCDMETST-66146
+
+story:
+  key: EPMCDMMETST-66146
+  title: "Add advanced accommodation search filters for amenities and property type"
+  type: Story
+  status: To Do
+
+filters:
+  amenities:
+    - id: free_wifi
+      label: "Free Wi-Fi"
+      backend_field: "amenities.free_wifi"
+      ui_control: checkbox
+    - id: breakfast_included
+      label: "Breakfast included"
+      backend_field: "amenities.breakfast_included"
+      ui_control: checkbox
+  
+  property_type:
+    - id: hotel
+      label: "Hotel"
+      backend_field: "propertyType"
+      backend_value: "hotel"
+      ui_control: radio_or_checkbox
+    - id: villa
+      label: "Villa"
+      backend_field: "propertyType"
+      backend_value: "villa"
+      ui_control: radio_or_checkbox
+
+filter_logic:
+  amenities_combination: AND
+  property_type_combination: OR
+  cross_category_combination: AND
