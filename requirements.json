@@ -1,0 +1,48 @@
+{
+  "jiraProjectKey": "EPMCDMETST",
+  "jiraIssueKey": "EPMCDMETST-76236",
+  "title": "Advanced accommodation search filters (amenities and property type)",
+  "problem": "Users can only filter by destination, dates, and passengers; missing amenities and property type filters causes frustration and poor UX.",
+  "solution": {
+    "filters": {
+      "amenities": ["Free Wi-Fi", "Breakfast included"],
+      "propertyType": ["Hotel", "Villa"]
+    }
+  },
+  "preconditions": [
+    "User is on accommodation search results page",
+    "Destination, travel dates, and passengers are provided"
+  ],
+  "scenarios": [
+    "Filter by amenities and apply",
+    "Filter by property type and apply",
+    "Combine amenities + property type and apply",
+    "Clear filters to revert to unfiltered results",
+    "No-results state when filters yield no matches"
+  ],
+  "acceptanceCriteria": [
+    "Free Wi-Fi filter refines results to only accommodations offering free Wi-Fi",
+    "Breakfast included filter refines results to only accommodations including breakfast",
+    "Hotel filter refines results to only Hotel property type accommodations",
+    "Villa filter refines results to only Villa property type accommodations",
+    "Combined filters apply AND logic across selected criteria",
+    "Clear filters restores original results for same destination/dates/passengers",
+    "No-results message appears when zero matches and user can adjust/clear filters"
+  ],
+  "affectedAreas": [
+    "Accommodation Search Results UI (nilters panel/section)",
+    "Search/query parameters (UI to backend)",
+    "Search service filtering logic (if server-side)",
+    "Analytics/telemetry (if applicable)"
+  ],
+  "outOfScope": [
+    "Customer review score filtering",
+    "Additional amenities/property types beyond those listed",
+    "Sorting changes"
+  ],
+  "openQuestions": [
+    "Should filters apply automatically on selection, or require an explicit Apply button?",
+    "Should filter state be persisted across browser sessions?",
+    "Should the API return filter facets/counts to render availability of options?"
+  ]
+}
