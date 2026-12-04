@@ -1,0 +1,43 @@
+{
+  "project": "EPMCDMETST",
+  "generated_at": "2026-12-04",
+  "epic": {
+    "key": "EPMCDMETST-76306",
+    "summary": "Advanced Accommodation Search Filters",
+    "acceptance_criteria": [
+      "Advanced filters can be opened from the search results page.",
+      "User can select filter criteria and apply them.",
+      "Results update to reflect the applied filter criteria.",
+      "User can modify selections and re-apply to update results accordingly."
+    ]
+  },
+  "stories": [
+    {
+      "key": "EPMCDMETST-76307",
+      "summary": "Filter by amenities",
+      "acceptance_criteria": [
+        "User can select one or more amenities from the amenities filter.",
+        "Applying the amenities filter updates results to show only matching accommodations.",
+        "Applied amenities are visible to the user after applying the filter."
+      ]
+    },
+    {
+      "key": "EPMCDMETST-76308",
+      "summary": "Filter by property type",
+      "acceptance_criteria": [
+        "User can select one or more property types from the property type filter.",
+        "Applying the property type filter updates results to show only matching accommodations.",
+        "Applied property type(s) are visible to the user after applying the filter."
+      ]
+    },
+    {
+      "key": "EPMCDMETST-76309",
+      "summary": "Combine advanced filters",
+      "acceptance_criteria": [
+        "User can select criteria in more than one advanced filter category.",
+        "Applying multiple filters updates results to show only accommodations matching all selected criteria.",
+        "Changing selections and re-applying updates results accordingly."
+      ]
+    }
+  ]
+}
