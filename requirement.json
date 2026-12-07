@@ -1,0 +1,66 @@
+{
+  "jira": {
+    "project": "EPMODMETST",
+    "issue_key": "EPMCDMETST-76816",
+    "issue_type": "Story",
+    "priority": "Major",
+    "labels": [
+      "filters",
+      "non-fiction-search"
+    ]
+  },
+  "summary": "Extend book search filters to Non-Fiction category to unify filtering experience across all book categories",
+  "purpose_and_value": "Users of the online bookstore currently have robust filter options for Fiction books, but Non-Fiction books have no filters. This inconsistency causes frustration and makes it difficult to narrow results. This story extends the existing filter feature to Non-Fiction searches so users can efficiently find books meeting their needs and experience consistent search functionality across categories.",
+  "preconditions": [
+    "User can access the online bookstore search/browse experience.",
+    "User can navigate to Non-Fiction book results (via category browse or search results constrained to Non-Fiction).",
+    "Fiction category filters already exist and are available with the defined categories and options."
+  ],
+  "filters": {
+    "Book_Format": ["hardcover", "paperback", "eBook", "audiobook"],
+    "Language": ["English", "Spanish", "French", "German"],
+    "Publication_Date": ["last 30 days", "last 6 months", "last year"],
+    "Customer_Reviews": ["4-stars and above", "3-stars and above"]
+  },
+  "scenarios": [
+    {
+      "steps": [
+        "Navigate to Non-Fiction books (category page or search returning Non-Fiction results).",
+        "View the filter panel.",
+        "Select a filter category and option (e.g., Book Format = eBook).",
+        "Apply the filter using the same interaction pattern as Fiction."
+      ],
+      "expected_result": "Results are updated to show only Non-Fiction books that match the selected filter."
+    },
+    {
+      "steps": [
+        "Optionally combine multiple filters (e.g., Language + Publication Date + Customer Reviews)."
+      ],
+      "expected_result": "Results are narrowed to items matching all selected filters (same logic as Fiction)."
+    },
+    {
+      "steps": [
+        "Clear/reset all filters."
+      ],
+      "expected_result": "Non-Fiction results return to the unfiltered state."
+    }
+  ],
+  "expected_result": [
+    "Non-Fiction results can be narrowed using the same filter categories and options as Fiction.",
+    "Filter behavior and UI are consistent between Fiction and Non-Fiction."
+  ],
+  "affected_areas": [
+    "Search/browse results UI (filters panel) for Non-Fiction",
+    "Search filtering/query logic for Non-Fiction",
+    "API/backend filtering support (if category-specific logic exists)",
+    "Analytics/telemetry for filter usage (if present for Fiction)",
+    "QA automation/regression coverage for filters"
+  ],
+  "acceptance_criteria": [
+    "Filter availability parity: When viewing Non-Fiction books, the filter panel is available and includes Book Format, Language, Publication Date, and Customer Reviews with the defined options.",
+    "Filter application: Selecting and applying any single filter updates Non-Fiction results to show only matching books.",
+    "Multi-filter combination: Applying multiple filters narrows results to items matching all selected filters (same logic as Fiction).",
+    "Consistency: The filter UI and interaction behavior for Non-Fiction matches Fiction (same layout, controls, and apply/clear behavior).",
+    "Clear/reset: User can clear all filters and Non-Fiction results return to the unfiltered state."
+  ]
+}
