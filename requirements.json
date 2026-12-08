@@ -1,0 +1,102 @@
+{
+  "jira_key": "EPMCDMETST-77214",
+  "title": "Extend filters to Non-Fiction book searches",
+  "problem": "Users can apply robust filters when searching/browsing Fiction books, but Non-Fiction books currently have no filter options. This inconsistency creates frustration, increases time-to-find for Non-Fiction titles, and makes the overall bookstore search experience feel unreliable and incomplete.",
+  "proposed_solution": "Extend the existing filter feature (currently available for Fiction) to Non-Fiction book searches to provide a consistent filtering experience across Fiction and Non-Fiction.",
+  "scope": {
+    "in_scope": [
+      "Non-Fiction category: add filter capability for search and/or category listing pages where Non-Fiction books are displayed.",
+      "UI/UX: expose filter controls for Non-Fiction in the same location and interaction style as Fiction filters (e.g., filter panel, selectable facets).",
+      "Filtering behavior: selecting filters reduces the visible Non-Fiction results set accordingly.",
+      "Consistency: unify user experience across Fiction and Non-Fiction, including filter application, clearing filters, and persistence during navigation (where currently supported for Fiction).",
+      "Empty state handling: show a clear no-results state when filters result in zero matches and allow users to clear filters."
+    ],
+    "out_of_scope": [
+      "Adding brand-new filter types not already supported by the platform for Fiction.",
+      "Changes to ranking/relevance algorithms beyond applying the chosen filters.",
+      "Cross-category filtering across Fiction + Non-Fiction at the same time (single combined results page), unless already supported."
+    ]
+  },
+  "assumptions": [
+    "Fiction filtering already exists and can be reused or extended for Non-Fiction without re-inventing the filtering framework.",
+    "Non-Fiction books have sufficient metadata to support meaningful filtering (e.g., subject, author, language, publication year). Exact filter fields require confirmation."
+  ],
+  "functional_requirements": [
+    {
+      "id": "FR-1",
+      "title": "Filter availability for Non-Fiction",
+      "statement": "The system shall display filter controls on Non-Fiction browsing/search experiences where Fiction currently shows filters (parity of placement and interaction pattern)."
+    },
+    {
+      "id": "FR-2",
+      "title": "Filter application",
+      "statement": "The system shall allow users to apply one or more filters to narrow Non-Fiction results and update the result set based on applied filters."
+    },
+    {
+      "id": "FR-3",
+      "title": "Filter clearing/reset",
+      "statement": "The system shall provide the ability to clear a single applied filter and to clear all applied filters for Non-Fiction results."
+    },
+    {
+      "id": "FR-4",
+      "title": "Consistent behavior with Fiction",
+      "statement": "The system shall ensure filter interactions for Non-Fiction match the established Fiction behavior for applying filters, removing filters, indicating applied filters, handling zero results, and retaining applied filters during navigation/back (only to the extent Fiction already does this)."
+    },
+    {
+      "id": "FR-5",
+      "title": "No-results state",
+      "statement": "When applied filters yield zero Non-Fiction matches, the system shall display a no-results state and provide a clear action to remove/clear filters."
+    }
+  ],
+  "non_functional_requirements": [
+    {
+      "id": "NFR-1",
+      "title": "Usability consistency",
+      "statement": "Filter UI patterns for Non-Fiction should follow the same conventions as Fiction (naming, layout, and interaction model), unless a Non-Fiction specific constraint is identified."
+    },
+    {
+      "id": "NFR-2",
+      "title": "Performance",
+      "statement": "Applying or changing filters should respond within an acceptable timeframe consistent with Fiction filtering behavior under comparable conditions."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "given": "a user navigates to Non-Fiction category results or performs a Non-Fiction search",
+      "when": "the results page loads",
+      "then": "filter controls are displayed (matching the Fiction filter experience in placement and interaction style)."
+    },
+    {
+      "id": "AC-2",
+      "given": "a user is viewing Non-Fiction results",
+      "when": "the user applies one or more filters",
+      "then": "the displayed results update to include only books matching the selected filters."
+    },
+    {
+      "id": "AC-3",
+      "given": "one or more filters are applied on Non-Fiction results",
+      "when": "the user removes one specific applied filter",
+      "then": "the results update accordingly and the removed filter is no longer indicated as applied."
+    },
+    {
+      "id": "AC-4",
+      "given": "one or more filters are applied on Non-Fiction results",
+      "when": "the user selects Clear all (or equivalent)",
+      "then": "all applied filters are removed and the result set returns to the unfiltered Non-Fiction results."
+    },
+    {
+      "id": "AC-5",
+      "given": "a user has applied filters on Non-Fiction results",
+      "when": "the filters result in zero matching books",
+      "then": "a no-results message is displayed and the user is provided a way to clear filters to recover results."
+    }
+  ],
+  "open_questions": [
+    "Which Non-Fiction pages must support filters (category listing, search results, or both)?",
+    "What specific filter fields are required for Non-Fiction (identical to Fiction filters or tailored to Non-Fiction metadata such as Subject/Topic, Publication Year, Language, Format)?",
+    "Should multi-select be supported for each filter facet and should it behave as AND/OR within a facet (match Fiction behavior)?",
+    "Should applied filters persist when navigating to a book details page and then back to results (match Fiction behavior)?",
+    "Any known constraints on Non-Fiction data completeness that would affect filters (e.g., missing subject tags)?"
+  ]
+}
