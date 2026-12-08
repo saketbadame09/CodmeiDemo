@@ -1,0 +1,22 @@
+{
+  "projectKey": "EPMCDMETST",
+  "issueKey": "EPMCDMETST-77106",
+  "issueType": "Story",
+  "summary": "Add Non-Fiction filters to unify book search experience across categories",
+  "problem": "Non-Fiction searches have no filters while Fiction searches do, causing inconsistent UX and difficulty finding relevant Non-Fiction books.",
+  "goal": "Extend the filter feature to Non-Fiction searches to narrow results and unify search functionality across categories.",
+  "acceptanceCriteria": [
+    "Non-Fiction search/listing pages display a Filters panel consistent with Fiction.",
+    "Applying selected filter criteria narrows Non-Fiction results accordingly.",
+    "Applied filters are visible and persist within the Non-Fiction context.",
+    "Clear/Reset removes all filters and restores the unfiltered Non-Fiction result set.",
+    "No regression: Fiction filtering continues to work as before."
+  ],
+  "openQuestions": [
+    "Which exact filter dimensions should be available for Non-Fiction (same as Fiction or different)?",
+    "Should filters appear on Non-Fiction browse listing, Non-Fiction search results, or both?",
+    "How should filter persistence work across pagination/sort/back navigation?",
+    "Any analytics requirements for filter usage?",
+    "Any performance constraints for filtering?"
+  ]
+}
