@@ -1,0 +1,30 @@
+{
+  "title": "Extend filters to Non-Fiction book searches",
+  "problem": "Non-Fiction books have no filters while Fiction has robust filtering, causing inconsistent UX and difficulty finding relevant Non-Fiction titles.",
+  "proposed_solution": "Extend the existing filter feature to Non-Fiction search/browse results to unify filtering capability across Fiction and Non-Fiction categories.",
+  "scope": {
+    "in_scope": [
+      "Add filter controls to Non-Fiction results pages (browse and/or search results).",
+      "Enable applying filters to narrow Non-Fiction results.",
+      "Align UI/interaction model with existing Fiction filters."
+    ],
+    "out_of_scope": [
+      "Defining the exact filter dimensions/attributes for Non-Fiction (not specified).",
+      "Changes to sorting/recommendations beyond filtering.",
+      "Filters for categories other than Fiction/Non-Fiction.",
+      "Catalog/back-office enrichment unless required for parity."
+    ]
+  },
+  "acceptance_criteria": [
+    "Non-Fiction results page displays filter controls.",
+    "Applying one or more filters updates results to match selected filters.",
+    "Filter UI and behavior are consistent with Fiction.",
+    "Applied filters are visibly indicated (same convention as Fiction).",
+    "Filters can be cleared/reset to restore unfiltered results.",
+    "Fiction filters continue working without regression."
+  ],
+  "open_points": [
+    "Which specific filter dimensions should be supported for Non-Fiction to achieve parity with Fiction?",
+    "Does Non-Fiction catalog data contain the necessary attributes to support the intended filters?"
+  ]
+}
