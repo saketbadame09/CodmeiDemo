@@ -1,0 +1,8 @@
+{
+  "overview": {
+    "title": "Non-Fiction Filters Extension (EPMODMETST-77214) - Architecture",
+    "jira_ticket": "EPMCDMETST-77214",
+    "context": "Online bookstore has robust filters for Fiction, but none for Non-Fiction. Extend existing filtering capability to Non-Fiction with consistent UX and behavior parity.",
+    "scope": "Extend existing filter framework (UI + API + query layer) to support Non-Fiction browsing/search pages where Fiction currently supports filters, without introducing new filter types beyond existing platform capabilities unless clarified."
+  }
+}
