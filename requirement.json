@@ -1,0 +1,66 @@
+{
+  "jira": {
+    "project": "EPMODMETST",
+    "epicKey": "EPMCDMETST-77163",
+    "epicUrl": "https://jiraeu.epam.com/browse/EPMCDMETST-77163",
+    "summary": "Extend filters to Non-Fiction book search to unify filtering across book categories",
+    "priority": "Major",
+    "labels": ["search", "filters"],
+    "reporter": "saket_badame@epam.com"
+  },
+  "context": {
+    "scenario": "Users of an online bookstore frequently feel overwhelmed by the vast selection of available books. The bookstore offers robust filter options for Fiction books, but Non-Fiction books have no filters. This creates a frustrating user experience since users expect similar filter functionality for all categories.",
+    "challenges": [
+      "Missing filters for Non-Fiction books make it extremely difficult for users to find books that meet their specific needs.",
+      "The difference in filter options between Fiction and Non-Fiction books leads to inconsistencies and user frustration, as users expect a similar level of filtering capability across all book categories."
+    ]
+  },
+  "epicRequirement": {
+    "goal": "Extend a filter feature for Non-fiction book searches to allow users to narrow down results and unify the search functionality for books of all categories.",
+    "preconditions": [
+      "The online bookstore has an existing search/browse experience for both Fiction and Non-Fiction categories.",
+      "Fiction category already supports a filter feature that users can apply to narrow down results.",
+      "Non-Fiction category currently returns results without filter options."
+    ],
+    "scenarios": [
+      {
+        "name": "User opens Non-Fiction category and sees filters",
+        "steps": [
+          "User navigates to the Non-Fiction book listing/search results page.",
+          "User views available filter options (aligned with Fiction filtering experience where applicable).",
+          "User selects one or more filters.",
+          "User applies filters."
+        ]
+      },
+      {
+        "name": "User refines results iteratively",
+        "steps": [
+          "User changes selected filters (add/remove/adjust).",
+          "System updates the results accordingly while keeping the selected filters visible and applied."
+        ]
+      },
+      {
+        "name": "User clears filters",
+        "steps": [
+          "User clicks “Clear/Reset filters”.",
+          "System removes applied filters and shows the default Non-Fiction result set."
+        ]
+      }
+    ],
+    "expectedResult": "Non-Fiction book searches provide filter options enabling users to narrow down results. Filtering experience is consistent with Fiction category to reduce confusion and frustration. Applied filters affect the visible result set in an intuitive and predictable way.",
+    "affectedAreas": [
+      "Search / browse UI for Non-Fiction category",
+      "Search/filter backend (query building, API parameters) for Non-Fiction",
+      "Shared filter component (if reused with Fiction)",
+      "QA regression for Fiction filters (to ensure no unintended impact)"
+    ],
+    "acceptanceCriteria": [
+      "Filter availability: Non-Fiction search/listing pages display a filter feature (previously missing).",
+      "Result narrowing: Applying one or more filters reduces/adjusts Non-Fiction results based on selected criteria.",
+      "Consistency: The Non-Fiction filtering experience is consistent with Fiction filtering in terms of interaction patterns (e.g., apply, clear/reset, selected filter visibility).",
+      "Multiple filters: Users can apply more than one filter at a time and results reflect the combined selection.",
+      "Clear/reset: Users can clear all applied filters and return to the unfiltered Non-Fiction result set.",
+      "No regression to Fiction: Existing Fiction filter functionality remains available and unchanged for Fiction searches."
+    ]
+  }
+}
